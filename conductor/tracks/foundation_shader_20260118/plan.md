@@ -22,9 +22,9 @@
 - [x] Task: Implement mouse tracking and uniform updates 5a86ca1
 - [x] Task: Conductor - User Manual Verification 'Metaball Shader Implementation' (Protocol in workflow.md) b080307
 
-## Phase 4: Performance & Accessibility Polish
-- [ ] Task: Write Tests: Verify `aria-hidden="true"` on Canvas
-- [ ] Task: Implement WebGL context loss handler and static fallback
-- [ ] Task: Write Tests: Verify reduced motion fallback displays static gradient
-- [ ] Task: Implement `prefers-reduced-motion` logic for shader animation
-- [ ] Task: Conductor - User Manual Verification 'Performance & Accessibility Polish' (Protocol in workflow.md)
+## Phase 4: Performance & Accessibility Polish [checkpoint: fd31d1a]
+- [x] Task: Write Tests: Verify `aria-hidden="true"` on Canvas fa62240
+- [x] Task: Implement WebGL context loss handler and static fallback ca7382a
+- [x] Task: Write Tests: Verify reduced motion fallback displays static gradient cde0cc6
+- [x] Task: Implement `prefers-reduced-motion` logic for shader animation cde0cc6
+- [x] Task: Conductor - User Manual Verification 'Performance & Accessibility Polish' (Protocol in workflow.md) fd31d1a
