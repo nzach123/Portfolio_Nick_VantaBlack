@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState, useCallback } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { VoidMaterial } from './VoidMaterial'
@@ -9,11 +9,7 @@ const Scene = () => {
 
   useFrame((state) => {
     if (meshRef.current && meshRef.current.material) {
-      // Update time
       meshRef.current.material.uTime = state.clock.elapsedTime
-      
-      // Lerp mouse position directly from state.pointer
-      // state.pointer is normalized (-1 to 1)
       meshRef.current.material.uMouse.lerp(state.pointer, 0.05)
     }
   })
@@ -27,17 +23,44 @@ const Scene = () => {
 }
 
 const VoidBackground = () => {
+  const [contextLost, setContextLost] = useState(false)
+
+  const handleContextLost = useCallback((event) => {
+    event.preventDefault()
+    setContextLost(true)
+  }, [])
+
+  const handleContextRestored = useCallback(() => {
+    setContextLost(false)
+  }, [])
+
+  const containerStyle = {
+    width: '100vw',
+    height: '100vh',
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    zIndex: -1,
+    background: '#0A0A0F', // Fallback color
+  }
+
+  // Static fallback if WebGL fails or context is lost
+  if (contextLost) {
+    return (
+      <div 
+        style={{
+          ...containerStyle,
+          background: 'radial-gradient(circle at 50% 50%, #14141A 0%, #0A0A0F 100%)'
+        }}
+        data-testid="void-bg-fallback"
+        aria-hidden="true"
+      />
+    )
+  }
+
   return (
     <div 
-      style={{ 
-        width: '100vw', 
-        height: '100vh', 
-        position: 'fixed', 
-        top: 0, 
-        left: 0, 
-        zIndex: -1,
-        background: '#0A0A0F'
-      }}
+      style={containerStyle}
       data-testid="void-bg"
       aria-hidden="true"
     >
@@ -45,6 +68,11 @@ const VoidBackground = () => {
         camera={{ position: [0, 0, 2], fov: 75 }}
         eventSource={document.getElementById('root')}
         eventPrefix="client"
+        onCreated={({ gl }) => {
+          const canvas = gl.domElement
+          canvas.addEventListener('webglcontextlost', handleContextLost, false)
+          canvas.addEventListener('webglcontextrestored', handleContextRestored, false)
+        }}
       >
         <Scene />
       </Canvas>
