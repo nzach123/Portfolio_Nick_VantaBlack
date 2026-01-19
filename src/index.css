@@ -1,38 +1,142 @@
+/* ═══════════════════════════════════════════════════════════════
+   DESIGN SYSTEM — Portfolio VantaBlack
+   Mobile-first, 8pt grid, accessible focus states
+   ═══════════════════════════════════════════════════════════════ */
+
 :root {
-  /* Design Tokens */
-  
-  /* Colors */
+  /* ─────────────────────────────────────────────────────────────
+     COLOR TOKENS
+     Dark mode palette with deep blacks and luminous accents
+     ───────────────────────────────────────────────────────────── */
+  --color-bg-void: #000000;
   --color-bg-primary: #0A0A0F;
-  --color-bg-secondary: #14141A;
+  --color-bg-surface: #14141A;
+  --color-bg-elevated: #1E1E26;
+  --color-bg-hover: #2A2A35;
+
   --color-text-primary: #FAFAFA;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #71717A;
+
   --color-accent: #3B82F6;
+  --color-accent-hover: #60A5FA;
+  --color-accent-muted: rgba(59, 130, 246, 0.15);
 
-  /* Typography */
-  --font-heading: 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(255, 255, 255, 0.15);
 
-  /* Spacing */
-  --spacing-base: 8px;
+  /* ─────────────────────────────────────────────────────────────
+     TYPOGRAPHY
+     Expressive serif headers / Utilitarian sans body
+     ───────────────────────────────────────────────────────────── */
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Fluid type scale (mobile → desktop) */
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.25rem + 1.25vw, 2rem);
+  --text-3xl: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+  --text-4xl: clamp(2.5rem, 1.75rem + 3.75vw, 4rem);
+  --text-5xl: clamp(3rem, 2rem + 5vw, 5.5rem);
+  --text-hero: clamp(3.5rem, 2rem + 8vw, 7rem);
+
+  /* Line heights */
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* Letter spacing */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.025em;
+  --tracking-widest: 0.1em;
+
+  /* ─────────────────────────────────────────────────────────────
+     SPACING SCALE (8pt grid)
+     ───────────────────────────────────────────────────────────── */
+  --space-1: 0.5rem;    /* 8px */
+  --space-2: 1rem;      /* 16px */
+  --space-3: 1.5rem;    /* 24px */
+  --space-4: 2rem;      /* 32px */
+  --space-5: 2.5rem;    /* 40px */
+  --space-6: 3rem;      /* 48px */
+  --space-8: 4rem;      /* 64px */
+  --space-10: 5rem;     /* 80px */
+  --space-12: 6rem;     /* 96px */
+  --space-16: 8rem;     /* 128px */
+  --space-20: 10rem;    /* 160px */
+
+  /* Responsive section padding */
+  --section-padding-y: clamp(4rem, 10vh, 8rem);
+  --container-padding-x: clamp(1.5rem, 5vw, 4rem);
+
+  /* ─────────────────────────────────────────────────────────────
+     LAYOUT
+     ───────────────────────────────────────────────────────────── */
+  --container-max: 1400px;
+  --content-max: 65ch;
+
+  /* ─────────────────────────────────────────────────────────────
+     ANIMATION
+     ───────────────────────────────────────────────────────────── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --duration-slower: 600ms;
+
+  /* ─────────────────────────────────────────────────────────────
+     EFFECTS
+     ───────────────────────────────────────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 40px rgba(59, 130, 246, 0.15);
 }
 
-/* CSS Reset & Base Styles */
-*, *::before, *::after {
+/* ═══════════════════════════════════════════════════════════════
+   CSS RESET
+   ═══════════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-/* Base settings */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
 body {
-  margin: 0;
-  min-width: 320px;
   min-height: 100vh;
-  
+  min-height: 100dvh; /* Dynamic viewport for mobile */
+
   font-family: var(--font-body);
-  line-height: 1.5;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
   font-weight: 400;
 
   color-scheme: dark;
   color: var(--color-text-primary);
-  background-color: var(--color-bg-primary);
+  background-color: var(--color-bg-void);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -40,22 +144,132 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   TYPOGRAPHY
+   ═══════════════════════════════════════════════════════════════ */
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  line-height: 1.1;
-  margin: 0;
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-primary);
+  text-wrap: balance;
 }
 
-img, picture {
-  max-width: 100%;
+h1 { font-size: var(--text-hero); }
+h2 { font-size: var(--text-4xl); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl); }
+h5 { font-size: var(--text-lg); }
+h6 { font-size: var(--text-base); font-weight: 600; }
+
+p {
+  max-width: var(--content-max);
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out-quart);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+/* ═══════════════════════════════════════════════════════════════
+   MEDIA
+   ═══════════════════════════════════════════════════════════════ */
+
+img,
+picture,
+video,
+canvas,
+svg {
   display: block;
+  max-width: 100%;
+  height: auto;
 }
 
-input, button, textarea, select {
+/* ═══════════════════════════════════════════════════════════════
+   FORMS
+   ═══════════════════════════════════════════════════════════════ */
+
+input,
+button,
+textarea,
+select {
   font: inherit;
+  color: inherit;
 }
 
-/* Reduced Motion */
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ACCESSIBILITY
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Skip to content link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-2);
+  z-index: 9999;
+
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-accent);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  
+  transition: top var(--duration-fast) var(--ease-out-quart);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+/* Focus visible states - high contrast ring */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Remove default focus for mouse users */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Touch targets minimum 44px */
+button,
+a,
+input,
+select,
+textarea {
+  min-height: 44px;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-accent-muted);
+  color: var(--color-text-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════════════════════════ */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -67,9 +281,47 @@ input, button, textarea, select {
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   LAYOUT UTILITIES
+   ═══════════════════════════════════════════════════════════════ */
+
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center; /* Keeping from template for now, might change later */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Container - asymmetric padding for visual interest */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-x);
+}
+
+/* Section wrapper */
+.section {
+  padding-block: var(--section-padding-y);
+}
+
+/* Main content area */
+main {
+  flex: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LOADING FALLBACK
+   For Suspense boundaries when WebGL loads
+   ═══════════════════════════════════════════════════════════════ */
+
+.loading-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    var(--color-bg-surface) 0%,
+    var(--color-bg-void) 70%
+  );
 }

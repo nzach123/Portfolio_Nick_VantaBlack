@@ -1,0 +1,214 @@
+/* ═══════════════════════════════════════════════════════════════
+   WORK GRID
+   Asymmetric modular grid for project showcases
+   ═══════════════════════════════════════════════════════════════ */
+
+.work-grid {
+    padding-block: var(--section-padding-y);
+    background: var(--color-bg-primary);
+}
+
+.work-grid__container {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-padding-x);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   HEADER
+   ───────────────────────────────────────────────────────────── */
+
+.work-grid__header {
+    margin-bottom: var(--space-8);
+}
+
+.work-grid__title {
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-2);
+}
+
+.work-grid__subtitle {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    max-width: 45ch;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   GRID LAYOUT
+   ───────────────────────────────────────────────────────────── */
+
+.work-grid__grid {
+    display: grid;
+    gap: var(--space-3);
+
+    /* Mobile: single column */
+    grid-template-columns: 1fr;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   GRID ITEM
+   ───────────────────────────────────────────────────────────── */
+
+.work-grid__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+
+    transition:
+        border-color var(--duration-base) var(--ease-out-quart),
+        transform var(--duration-base) var(--ease-out-quart),
+        box-shadow var(--duration-base) var(--ease-out-quart);
+}
+
+.work-grid__item:hover {
+    border-color: var(--color-border-hover);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   IMAGE PLACEHOLDER
+   ───────────────────────────────────────────────────────────── */
+
+.work-grid__image {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+}
+
+.work-grid__image-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg,
+            var(--color-bg-elevated) 0%,
+            var(--color-bg-surface) 100%);
+}
+
+.work-grid__image-label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CONTENT
+   ───────────────────────────────────────────────────────────── */
+
+.work-grid__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4);
+}
+
+.work-grid__category {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--color-accent);
+
+    margin-bottom: var(--space-1);
+}
+
+.work-grid__project-title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+}
+
+.work-grid__description {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+
+    flex: 1;
+    margin-bottom: var(--space-3);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   LINK
+   ───────────────────────────────────────────────────────────── */
+
+.work-grid__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    text-decoration: none;
+
+    transition: color var(--duration-fast) var(--ease-out-quart);
+}
+
+.work-grid__link:hover {
+    color: var(--color-accent);
+}
+
+.work-grid__link-arrow {
+    transition: transform var(--duration-fast) var(--ease-out-quart);
+}
+
+.work-grid__link:hover .work-grid__link-arrow {
+    transform: translateX(4px);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   RESPONSIVE - TABLET
+   ───────────────────────────────────────────────────────────── */
+
+@media (min-width: 768px) {
+    .work-grid__grid {
+        /* Asymmetric 2-column grid */
+        grid-template-columns: 1.2fr 1fr;
+        gap: var(--space-4);
+    }
+
+    /* Featured item spans full width on first row */
+    .work-grid__item--featured {
+        grid-column: 1 / -1;
+    }
+
+    .work-grid__item--featured .work-grid__image {
+        aspect-ratio: 21 / 9;
+    }
+
+    .work-grid__item--featured .work-grid__content {
+        padding: var(--space-6);
+    }
+
+    .work-grid__item--featured .work-grid__project-title {
+        font-size: var(--text-2xl);
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   RESPONSIVE - DESKTOP
+   ───────────────────────────────────────────────────────────── */
+
+@media (min-width: 1200px) {
+    .work-grid__grid {
+        /* 3-column asymmetric grid */
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: var(--space-4);
+    }
+
+    /* Featured spans first two columns */
+    .work-grid__item--featured {
+        grid-column: 1 / 3;
+        grid-row: 1 / 2;
+    }
+}

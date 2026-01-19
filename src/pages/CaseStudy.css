@@ -1,0 +1,342 @@
+/* ═══════════════════════════════════════════════════════════════
+   CASE STUDY - STAR Method Template
+   Challenge → Insight → Execution → Result
+   ═══════════════════════════════════════════════════════════════ */
+
+.case-study {
+    padding-top: calc(var(--space-8) + 60px);
+}
+
+.case-study--not-found {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   HERO
+   ───────────────────────────────────────────────────────────── */
+
+.case-study__hero {
+    padding-block: var(--space-10);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.case-study__back {
+    display: inline-block;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    margin-bottom: var(--space-4);
+
+    transition: color var(--duration-fast) var(--ease-out-quart);
+}
+
+.case-study__back:hover {
+    color: var(--color-text-primary);
+}
+
+.case-study__category {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--space-2);
+}
+
+.case-study__title {
+    font-size: var(--text-5xl);
+    margin-bottom: var(--space-3);
+}
+
+.case-study__subtitle {
+    font-size: var(--text-xl);
+    color: var(--color-text-secondary);
+    max-width: 55ch;
+    margin-bottom: var(--space-6);
+}
+
+/* Meta grid */
+.case-study__meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+}
+
+.case-study__meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.case-study__meta-label {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.case-study__meta-value {
+    font-size: var(--text-sm);
+    color: var(--color-text-primary);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SECTIONS (STAR Method)
+   ───────────────────────────────────────────────────────────── */
+
+.case-study__section {
+    padding-block: var(--section-padding-y);
+
+    /* Scroll reveal animation */
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+        opacity var(--duration-slower) var(--ease-out-expo),
+        transform var(--duration-slower) var(--ease-out-expo);
+}
+
+.case-study__section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.case-study__section--challenge {
+    background: var(--color-bg-primary);
+}
+
+.case-study__section--insight {
+    background: var(--color-bg-surface);
+}
+
+.case-study__section--execution {
+    background: var(--color-bg-primary);
+}
+
+.case-study__section--result {
+    background: var(--color-bg-surface);
+}
+
+.case-study__section-grid {
+    display: grid;
+    gap: var(--space-8);
+}
+
+.case-study__section-label {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: var(--tracking-widest);
+    color: var(--color-accent);
+    margin-bottom: var(--space-2);
+}
+
+.case-study__section-title {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-4);
+}
+
+.case-study__section-text {
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+    max-width: 60ch;
+}
+
+.case-study__section-content--centered {
+    max-width: 70ch;
+    margin-inline: auto;
+    text-align: center;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   STATS
+   ───────────────────────────────────────────────────────────── */
+
+.case-study__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--space-4);
+}
+
+.case-study__stat {
+    padding: var(--space-4);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.case-study__section--result .case-study__stat {
+    background: var(--color-bg-primary);
+}
+
+.case-study__stat-value {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-bottom: var(--space-1);
+}
+
+.case-study__stat-label {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   QUOTE
+   ───────────────────────────────────────────────────────────── */
+
+.case-study__quote {
+    margin-top: var(--space-8);
+    padding: var(--space-6);
+    background: var(--color-bg-primary);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-lg);
+}
+
+.case-study__quote p {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-style: italic;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.case-study__quote cite {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    font-style: normal;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PHASES (Execution)
+   ───────────────────────────────────────────────────────────── */
+
+.case-study__phases {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+}
+
+.case-study__phase {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    gap: var(--space-1) var(--space-4);
+
+    padding: var(--space-4);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    transition: border-color var(--duration-fast) var(--ease-out-quart);
+}
+
+.case-study__phase:hover {
+    border-color: var(--color-border-hover);
+}
+
+.case-study__phase-number {
+    grid-row: 1 / -1;
+
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--color-accent);
+    opacity: 0.5;
+
+    display: flex;
+    align-items: center;
+}
+
+.case-study__phase-name {
+    font-size: var(--text-lg);
+    font-weight: 600;
+}
+
+.case-study__phase-description {
+    grid-column: 2;
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   NAVIGATION
+   ───────────────────────────────────────────────────────────── */
+
+.case-study__nav {
+    padding-block: var(--space-10);
+    border-top: 1px solid var(--color-border);
+}
+
+.case-study__nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    text-decoration: none;
+
+    transition: color var(--duration-fast) var(--ease-out-quart);
+}
+
+.case-study__nav-link:hover {
+    color: var(--color-accent);
+}
+
+.case-study__nav-arrow {
+    transition: transform var(--duration-base) var(--ease-out-expo);
+}
+
+.case-study__nav-link:hover .case-study__nav-arrow {
+    transform: translateX(4px);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   RESPONSIVE
+   ───────────────────────────────────────────────────────────── */
+
+@media (min-width: 768px) {
+    .case-study__meta {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .case-study__section-grid {
+        grid-template-columns: 1.5fr 1fr;
+        align-items: start;
+    }
+
+    .case-study__phases {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    .case-study__phases {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .case-study__section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { extend } from '@react-three/fiber'
 
 // Create default blob data (15 blobs)
-const BLOB_COUNT = 15
+const BLOB_COUNT = 4
 const defaultBlobPositions = new Float32Array(BLOB_COUNT * 3)
 const defaultBlobSizes = new Float32Array(BLOB_COUNT)
 

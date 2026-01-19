@@ -1,0 +1,263 @@
+/* ═══════════════════════════════════════════════════════════════
+   NAVIGATION
+   Sticky header with glassmorphism and mobile menu
+   ═══════════════════════════════════════════════════════════════ */
+
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+
+    padding: var(--space-2) 0;
+
+    /* Invisible by default, glass effect on scroll */
+    background: transparent;
+    transition:
+        background var(--duration-base) var(--ease-out-quart),
+        backdrop-filter var(--duration-base) var(--ease-out-quart);
+}
+
+/* Glassmorphism effect when scrolled */
+.nav--scrolled {
+    background: rgba(10, 10, 15, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Container with asymmetric padding */
+.nav__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-padding-x);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   LOGO
+   ───────────────────────────────────────────────────────────── */
+
+.nav__logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    min-height: 44px;
+}
+
+.nav__logo-text {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--color-text-primary);
+
+    transition: color var(--duration-fast) var(--ease-out-quart);
+}
+
+.nav__logo:hover .nav__logo-text {
+    color: var(--color-accent);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   DESKTOP MENU
+   ───────────────────────────────────────────────────────────── */
+
+.nav__menu {
+    display: none;
+}
+
+.nav__list {
+    display: flex;
+    gap: var(--space-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+
+    transition: color var(--duration-fast) var(--ease-out-quart);
+}
+
+.nav__link::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    right: 0;
+    height: 1px;
+
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--duration-base) var(--ease-out-expo);
+}
+
+.nav__link:hover {
+    color: var(--color-text-primary);
+}
+
+.nav__link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Active link state */
+.nav__link--active {
+    color: var(--color-text-primary);
+}
+
+.nav__link--active::after {
+    transform: scaleX(1);
+}
+
+/* Show desktop menu on larger screens */
+@media (min-width: 768px) {
+    .nav__menu {
+        display: block;
+    }
+
+    .nav__toggle {
+        display: none;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   MOBILE HAMBURGER TOGGLE
+   ───────────────────────────────────────────────────────────── */
+
+.nav__toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.nav__toggle-bar {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--color-text-primary);
+    border-radius: 1px;
+
+    transition:
+        transform var(--duration-base) var(--ease-out-expo),
+        opacity var(--duration-fast) var(--ease-out-quart);
+}
+
+/* Animated X when open */
+.nav__toggle--open .nav__toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.nav__toggle--open .nav__toggle-bar:nth-child(2) {
+    opacity: 0;
+}
+
+.nav__toggle--open .nav__toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   MOBILE MENU OVERLAY
+   ───────────────────────────────────────────────────────────── */
+
+.nav__mobile {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity var(--duration-slow) var(--ease-out-expo),
+        visibility var(--duration-slow) var(--ease-out-expo);
+}
+
+.nav__mobile--open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.nav__mobile-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.nav__mobile-item {
+    margin-bottom: var(--space-4);
+}
+
+.nav__mobile-link {
+    display: inline-block;
+
+    font-family: var(--font-heading);
+    font-size: var(--text-4xl);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    text-decoration: none;
+
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+        opacity var(--duration-slow) var(--ease-out-expo),
+        transform var(--duration-slow) var(--ease-out-expo),
+        color var(--duration-fast) var(--ease-out-quart);
+}
+
+/* Staggered entrance animation */
+.nav__mobile--open .nav__mobile-link {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.nav__mobile--open .nav__mobile-item:nth-child(1) .nav__mobile-link {
+    transition-delay: 100ms;
+}
+
+.nav__mobile--open .nav__mobile-item:nth-child(2) .nav__mobile-link {
+    transition-delay: 150ms;
+}
+
+.nav__mobile--open .nav__mobile-item:nth-child(3) .nav__mobile-link {
+    transition-delay: 200ms;
+}
+
+.nav__mobile-link:hover {
+    color: var(--color-accent);
+}
