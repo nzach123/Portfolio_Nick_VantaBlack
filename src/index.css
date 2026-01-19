@@ -13,8 +13,19 @@
 
   /* Spacing */
   --spacing-base: 8px;
+}
 
-  /* Base settings inherited from Vite template, adjusted */
+/* CSS Reset & Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Base settings */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  
   font-family: var(--font-body);
   line-height: 1.5;
   font-weight: 400;
@@ -29,17 +40,36 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-body {
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: 1.1;
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+}
+
+img, picture {
+  max-width: 100%;
+  display: block;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 #root {
   max-width: 1280px;
   margin: 0 auto;
   padding: 2rem;
-  text-align: center;
+  text-align: center; /* Keeping from template for now, might change later */
 }
