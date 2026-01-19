@@ -1,11 +1,27 @@
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  /* Design Tokens */
+  
+  /* Colors */
+  --color-bg-primary: #0A0A0F;
+  --color-bg-secondary: #14141A;
+  --color-text-primary: #FAFAFA;
+  --color-accent: #3B82F6;
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Spacing */
+  --spacing-base: 8px;
+
+  /* Base settings inherited from Vite template, adjusted */
+  font-family: var(--font-body);
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color-scheme: dark;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
