@@ -1,4 +1,4 @@
-import { useRef, useState, useCallback } from 'react'
+import { useRef, useState, useCallback, useEffect } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { VoidMaterial } from './VoidMaterial'
@@ -24,6 +24,16 @@ const Scene = () => {
 
 const VoidBackground = () => {
   const [contextLost, setContextLost] = useState(false)
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setPrefersReducedMotion(mediaQuery.matches)
+
+    const handler = (event) => setPrefersReducedMotion(event.matches)
+    mediaQuery.addEventListener('change', handler)
+    return () => mediaQuery.removeEventListener('change', handler)
+  }, [])
 
   const handleContextLost = useCallback((event) => {
     event.preventDefault()
@@ -41,11 +51,11 @@ const VoidBackground = () => {
     top: 0,
     left: 0,
     zIndex: -1,
-    background: '#0A0A0F', // Fallback color
+    background: '#0A0A0F',
   }
 
-  // Static fallback if WebGL fails or context is lost
-  if (contextLost) {
+  // Static fallback if WebGL fails, context is lost, or user prefers reduced motion
+  if (contextLost || prefersReducedMotion) {
     return (
       <div 
         style={{
