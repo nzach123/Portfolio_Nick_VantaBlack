@@ -1,0 +1,30 @@
+# Track Plan: Project Foundation & Core Shader Development
+
+## Phase 1: Environment Setup
+- [ ] Task: Initialize Vite + React project structure
+- [ ] Task: Install core dependencies (three, @react-three/fiber, @react-three/drei, vitest)
+- [ ] Task: Configure ESLint, Prettier, and Vitest for TDD
+- [ ] Task: Conductor - User Manual Verification 'Environment Setup' (Protocol in workflow.md)
+
+## Phase 2: Design Tokens & Base Styles
+- [ ] Task: Write Tests: Verify CSS custom properties are applied
+- [ ] Task: Implement `index.css` with design tokens (8pt grid, colors, fonts)
+- [ ] Task: Write Tests: Verify `prefers-reduced-motion` utility classes
+- [ ] Task: Implement base typography and CSS reset
+- [ ] Task: Conductor - User Manual Verification 'Design Tokens & Base Styles' (Protocol in workflow.md)
+
+## Phase 3: Metaball Shader Implementation
+- [ ] Task: Write Tests: Verify `VoidBackground` component renders Canvas
+- [ ] Task: Implement `VoidBackground.jsx` with R3F Canvas and basic Plane
+- [ ] Task: Write Tests: Verify shader material accepts uTime and uMouse uniforms
+- [ ] Task: Implement GLSL fragment shader (SDF metaballs, smin, Fresnel)
+- [ ] Task: Write Tests: Verify mouse tracking lerp logic (0.05 factor)
+- [ ] Task: Implement mouse tracking and uniform updates
+- [ ] Task: Conductor - User Manual Verification 'Metaball Shader Implementation' (Protocol in workflow.md)
+
+## Phase 4: Performance & Accessibility Polish
+- [ ] Task: Write Tests: Verify `aria-hidden="true"` on Canvas
+- [ ] Task: Implement WebGL context loss handler and static fallback
+- [ ] Task: Write Tests: Verify reduced motion fallback displays static gradient
+- [ ] Task: Implement `prefers-reduced-motion` logic for shader animation
+- [ ] Task: Conductor - User Manual Verification 'Performance & Accessibility Polish' (Protocol in workflow.md)
