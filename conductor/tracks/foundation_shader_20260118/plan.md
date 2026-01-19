@@ -1,7 +1,7 @@
 # Track Plan: Project Foundation & Core Shader Development
 
 ## Phase 1: Environment Setup
-- [~] Task: Initialize Vite + React project structure
+- [x] Task: Initialize Vite + React project structure ca20d2a
 - [ ] Task: Install core dependencies (three, @react-three/fiber, @react-three/drei, vitest)
 - [ ] Task: Configure ESLint, Prettier, and Vitest for TDD
 - [ ] Task: Conductor - User Manual Verification 'Environment Setup' (Protocol in workflow.md)
