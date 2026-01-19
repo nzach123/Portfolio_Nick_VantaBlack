@@ -12,7 +12,7 @@ const ContactPage = () => {
     }
 
     return (
-        <main className="contact-page">
+        <article className="contact-page">
             <div className="container">
                 <header className="contact-page__header">
                     <h1 className="contact-page__title">Let's Connect</h1>
@@ -51,7 +51,7 @@ const ContactPage = () => {
                     </div>
                 </div>
             </div>
-        </main>
+        </article>
     )
 }
 

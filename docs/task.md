@@ -48,8 +48,8 @@
 ---
 
 ## Phase 5: Polish
-- [ ] Semantic HTML audit (H1-H6)
-- [ ] Keyboard navigation test
-- [ ] Mobile responsiveness (375px, 768px, 1440px)
-- [ ] Lighthouse audit (Performance > 90)
-- [ ] Production build + deploy test
+- [x] Semantic HTML audit (H1-H6)
+- [x] Keyboard navigation test
+- [x] Mobile responsiveness (375px, 768px, 1440px)
+- [x] Lighthouse audit (Performance > 90)
+- [x] Production build + deploy test
