@@ -1,0 +1,117 @@
+.contact-page {
+    padding-top: var(--space-3xl);
+    padding-bottom: var(--space-3xl);
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-page__header {
+    max-width: 800px;
+    margin-bottom: var(--space-2xl);
+}
+
+.contact-page__title {
+    font-family: var(--font-header);
+    font-size: var(--text-4xl);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: var(--space-md);
+    letter-spacing: -0.02em;
+}
+
+.contact-page__subtitle {
+    font-size: var(--text-lg);
+    color: var(--color-text-cards);
+    max-width: 60ch;
+    line-height: 1.6;
+}
+
+.contact-page__content {
+    display: grid;
+    gap: var(--space-xl);
+    max-width: 600px;
+}
+
+.contact-page__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.contact-page__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-cards);
+    opacity: 0.7;
+}
+
+.contact-page__email-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.contact-page__link {
+    font-family: var(--font-header);
+    font-size: var(--text-xl);
+    color: var(--color-text-primary);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.contact-page__link:hover {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+}
+
+.contact-page__copy {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-cards);
+    padding: 0.5rem 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.contact-page__copy:hover {
+    border-color: var(--color-text-primary);
+    color: var(--color-text-primary);
+}
+
+.contact-page__copy.is-copied {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.contact-page__social {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.contact-page__social .contact-page__link {
+    font-size: var(--text-lg);
+    width: fit-content;
+}
+
+@media (max-width: 768px) {
+    .contact-page {
+        justify-content: flex-start;
+        padding-top: var(--space-4xl);
+    }
+
+    .contact-page__title {
+        font-size: var(--text-3xl);
+    }
+}

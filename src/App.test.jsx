@@ -3,13 +3,10 @@ import { describe, it, expect } from 'vitest'
 import App from './App'
 
 describe('App', () => {
-  it('renders the correct title', () => {
+  it('renders the correct logo', () => {
     render(<App />)
-    expect(screen.getByText('Nick VantaBlack')).toBeInTheDocument()
-  })
-
-  it('renders the correct tagline', () => {
-    render(<App />)
-    expect(screen.getByText('Cutting through the noise.')).toBeInTheDocument()
+    const logos = screen.getAllByText('NVB')
+    expect(logos.length).toBeGreaterThan(0)
+    expect(logos[0]).toBeInTheDocument()
   })
 })

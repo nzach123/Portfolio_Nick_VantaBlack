@@ -63,9 +63,10 @@ const generateInitialBlobs = () => {
   return { positions, velocities, sizes }
 }
 
-const Scene = () => {
+const Scene = ({ isMobile }) => {
   const meshRef = useRef()
   const { viewport } = useThree()
+  const frameCount = useRef(0)
 
   // Blob physics state
   const blobState = useRef(generateInitialBlobs())
@@ -80,11 +81,14 @@ const Scene = () => {
   useFrame((state) => {
     if (!meshRef.current || !meshRef.current.material) return
 
+    frameCount.current++
     const material = meshRef.current.material
     const time = state.clock.elapsedTime
 
-    // Update time uniform
+    // Update time and mobile uniforms
     material.uTime = time
+    material.uIsMobile = isMobile
+    material.uFrameCount = frameCount.current
 
     // Smooth mouse lerp
     mouseCurrent.current.lerp(state.pointer, 0.03)
@@ -128,15 +132,17 @@ const Scene = () => {
         vel.add(toMouse)
       }
 
-      // Inter-blob repulsion (simplified for performance)
+      // Inter-blob repulsion (tuned for separation)
       for (let j = 0; j < BLOB_COUNT; j++) {
         if (i === j) continue
         const other = blobs.positions[j]
         const diff = new THREE.Vector3().subVectors(pos, other)
         const d = diff.length()
-        const minDist = (blobs.sizes[i] + blobs.sizes[j]) * 1.8
+        // Increased separation multiplier (1.8 -> 2.2)
+        const minDist = (blobs.sizes[i] + blobs.sizes[j]) * 2.2
         if (d < minDist && d > 0.01) {
-          diff.normalize().multiplyScalar((minDist - d) * 0.015)
+          // Stronger kick (0.015 -> 0.025)
+          diff.normalize().multiplyScalar((minDist - d) * 0.025)
           vel.add(diff)
         }
       }
@@ -178,10 +184,33 @@ const Scene = () => {
 const VoidBackground = () => {
   const [contextLost, setContextLost] = useState(false)
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
+  const [isLowPerf, setIsLowPerf] = useState(false)
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     setPrefersReducedMotion(mediaQuery.matches)
+
+    // Detect mobile
+    setIsMobile('ontouchstart' in window || navigator.maxTouchPoints > 0)
+
+    // Detect weak GPU
+    try {
+      const canvas = document.createElement('canvas')
+      const gl = canvas.getContext('webgl')
+      if (gl) {
+        const debugInfo = gl.getExtension('WEBGL_debug_renderer_info')
+        if (debugInfo) {
+          const renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL).toLowerCase()
+          const weakGPUs = ['mali-4', 'adreno 3', 'powervr sgx', 'apple a7', 'apple a8']
+          if (weakGPUs.some(gpu => renderer.includes(gpu))) {
+            setIsLowPerf(true)
+          }
+        }
+      }
+    } catch (e) {
+      // Ignore detection errors, default to high perf
+    }
 
     const handler = (event) => setPrefersReducedMotion(event.matches)
     mediaQuery.addEventListener('change', handler)
@@ -207,7 +236,7 @@ const VoidBackground = () => {
     background: '#000',
   }
 
-  if (contextLost || prefersReducedMotion) {
+  if (contextLost || prefersReducedMotion || isLowPerf) {
     return (
       <div
         style={{
@@ -228,6 +257,7 @@ const VoidBackground = () => {
     >
       <Canvas
         camera={{ position: [0, 0, 2], fov: 75 }}
+        dpr={Math.min(window.devicePixelRatio, 1.5)} // Clamp DPR for performance
         eventSource={document.getElementById('root')}
         eventPrefix="client"
         onCreated={({ gl }) => {
@@ -236,7 +266,7 @@ const VoidBackground = () => {
           canvas.addEventListener('webglcontextrestored', handleContextRestored, false)
         }}
       >
-        <Scene />
+        <Scene isMobile={isMobile} />
       </Canvas>
     </div>
   )

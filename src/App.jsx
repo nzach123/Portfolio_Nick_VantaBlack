@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import WorkPage from './pages/WorkPage'
 import CaseStudy from './pages/CaseStudy'
+import ContactPage from './pages/ContactPage'
 
 // Lazy load the WebGL background (~150KB chunk)
 const VoidBackground = lazy(() => import('./components/VoidBackground'))
@@ -42,6 +43,7 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/work/:id" element={<CaseStudy />} />
+          <Route path="/contact" element={<ContactPage />} />
         </Routes>
       </main>
 

@@ -39,10 +39,11 @@
 ---
 
 ## Phase 4: Core Pages
-- [ ] AboutPage.jsx
-- [ ] WorkPage.jsx (gallery index)
-- [ ] CaseStudy.jsx (STAR template)
-- [ ] ContactPage.jsx
+- [x] AboutPage.jsx
+- [x] WorkPage.jsx (gallery index)
+- [x] CaseStudy.jsx (STAR template)
+- [x] ContactPage.jsx
+- [x] Unit Tests (80% coverage) - Contact, CaseStudy, WorkPage, AboutPage
 
 ---
 

@@ -10,7 +10,7 @@ describe('VoidMaterial', () => {
 
   it('contains the expected GLSL functions and logic', () => {
     const material = new VoidMaterial()
-    expect(material.fragmentShader).toContain('smin')
-    expect(material.fragmentShader).toContain('sdSphere')
+    expect(material.fragmentShader).toContain('findTwoClosest')
+    expect(material.fragmentShader).toContain('uIsMobile')
   })
 })

@@ -86,13 +86,154 @@ const caseStudies = {
             ],
         },
     },
-    // Add more case studies here...
+    'neobank-mobile-app': {
+        title: 'NeoBank Mobile Experience',
+        category: 'Product Design',
+        year: '2023',
+        client: 'Nova Future Finance',
+        duration: '6 months',
+        role: 'Lead Product Designer',
+        heroSubtitle: 'Redefining financial wellness for Gen Z through gamified interaction patterns.',
+        challenge: {
+            title: 'The Challenge',
+            content: `Nova's user retention was plummeting after day 30. Users found the interface "cold" and "intimidating." 
+            The goal was to increase DAU (Daily Active Users) and reduce churn by making finance feel approachable, not administrative.`,
+            stats: [
+                { value: '45%', label: 'Day-30 Churn Rate' },
+                { value: '1.2', label: ' Avg. Sessions / Week' },
+                { value: 'NPS -10', label: 'Customer Sentiment' }
+            ]
+        },
+        insight: {
+            title: 'The Insight',
+            content: `Gen Z doesn't want "banking"; they want "progress." We pivoted from showing transactional lists to visual progress loops. 
+            Financial health became a game of leveling up, not a chore of balancing books.`,
+            quote: {
+                text: '"Finance is stressful. The interface should be the dopamine hit that counteracts that stress."',
+                author: 'Nick VantaBlack'
+            }
+        },
+        execution: {
+            title: 'The Execution',
+            phases: [
+                { name: 'Behavioral Research', description: 'Mapped dopamine triggers in popular gaming apps to apply to saving habits.' },
+                { name: 'Motion Design', description: 'Created a proprietary motion library "FluidFinance" for buttery smooth transaction feedback.' },
+                { name: 'Prototyping', description: 'Built fully interactive framer prototypes to test gestural navigation patterns.' },
+                { name: 'Design System', description: 'Extended atomic design system to incude "Mood Modes" (Dark/Light/Focus).' }
+            ]
+        },
+        result: {
+            title: 'The Result',
+            content: `The redesign launched to critical acclaim on the App Store (featured "App of the Day"). 
+            Retention stabilized, and users began opening the app just to check their "Financial Health Score" animations.`,
+            stats: [
+                { value: '+140%', label: 'Increase in DAU' },
+                { value: '4.8/5', label: 'App Store Rating' },
+                { value: '-20%', label: 'Churn Reduction' }
+            ]
+        }
+    },
+    'saas-analytics-dashboard': {
+        title: 'Nexus Analytics Dashboard',
+        category: 'UX/UI Design',
+        year: '2023',
+        client: 'Nexus Data Systems',
+        duration: '4 months',
+        role: 'Senior UI Designer',
+        heroSubtitle: 'Transforming petabytes of raw server logs into actionable C-suite insights.',
+        challenge: {
+            title: 'The Challenge',
+            content: `Nexus had the most powerful data engine in the industry but the worst UI. 
+            Enterprise clients were cancelling contracts because they couldn't figure out how to generate simple reports without SQL knowledge.`,
+            stats: [
+                { value: '$40k', label: 'Avg Contract Value' },
+                { value: '12%', label: 'Churn due to UX' },
+                { value: '6h', label: 'Avg time to report' }
+            ]
+        },
+        insight: {
+            title: 'The Insight',
+            content: `Data isn't the product; decisions are the product. We flipped the hierarchy: insights first, exploration second, raw data last. 
+            We created "Sentence-based Queries" allowing users to build reports using natural language structures.`,
+            quote: {
+                text: '"Stop showing me rows. Show me what I need to fire or hire tomorrow."',
+                author: 'Client CTO'
+            }
+        },
+        execution: {
+            title: 'The Execution',
+            phases: [
+                { name: 'Information Architecture', description: 'Restructured 400+ navigation items into 4 distinct workflows.' },
+                { name: 'Data Visualization', description: 'Designed a custom D3.js chart library optimized for dark-mode data density.' },
+                { name: 'Accessibility', description: 'Ensured WCAG 2.1 AA compliance for government contract eligibility.' },
+                { name: 'Component Library', description: 'Built "NexusUI" React component library for rapid future feature development.' }
+            ]
+        },
+        result: {
+            title: 'The Result',
+            content: `The new dashboard reduced report generation time from hours to minutes. 
+            Nexus secured 3 major government contracts thanks to the new accessibility compliance and usability score.`,
+            stats: [
+                { value: '15m', label: 'Time to Report (was 6h)' },
+                { value: '$4.2M', label: 'New Gov Contracts' },
+                { value: '0', label: 'Support tickets re: "How to"' }
+            ]
+        }
+    },
+    'luxury-ecomm-platform': {
+        title: 'Aura Luxury Fashion',
+        category: 'Web Design & Dev',
+        year: '2024',
+        client: 'Aura Maison',
+        duration: '5 months',
+        role: 'Creative Developer',
+        heroSubtitle: 'A WebGL-powered immersive shopping experience for high-street fashion.',
+        challenge: {
+            title: 'The Challenge',
+            content: `E-commerce grids are boring. Aura wanted their digital store to feel like their physical flagship in Paris: 
+            artistic, fluid, and exclusive. Standard Shopify templates were not an option.`,
+            stats: [
+                { value: '0.8%', label: 'Conversion Rate' },
+                { value: '30s', label: 'Avg Session Duration' },
+                { value: '90%', label: 'Mobile Traffic' }
+            ]
+        },
+        insight: {
+            title: 'The Insight',
+            content: `Luxury is about pacing. Standard e-comm rushes you to checkout. We designed an experience that encourages 
+            "digital loitering" using fluid shader transitions and infinite-scroll editorial layouts mixed with product.`,
+            quote: {
+                text: '"Make them forget they are shopping until they realize they must have it."',
+                author: 'Creative Director'
+            }
+        },
+        execution: {
+            title: 'The Execution',
+            phases: [
+                { name: 'Tech Stack', description: 'Headless Shopify + Next.js + React Three Fiber (WebG) + GSAP.' },
+                { name: 'WebGL Shaders', description: 'Custom cloth-simulation shaders on product hover states.' },
+                { name: 'Performance', description: 'Optimized 4k video assets to load under 2s on 4G networks.' },
+                { name: 'Interaction', description: 'Smooth-scroll navigation with parallax image reveal effects.' }
+            ]
+        },
+        result: {
+            title: 'The Result',
+            content: `Aura saw a 300% increase in session duration. Users were treating the site like a magazine. 
+            Despite the "slower" pace, conversion rate doubled because brand affinity skyrocketed.`,
+            stats: [
+                { value: '2.4%', label: 'Conversion Rate' },
+                { value: '3m+', label: 'Avg Session Duration' },
+                { value: 'Awwwards', label: 'Site of the Day' }
+            ]
+        }
+    },
 }
 
 // IntersectionObserver hook for scroll animations
 const useScrollReveal = () => {
     const [visibleSections, setVisibleSections] = useState(new Set())
     const observerRef = useRef(null)
+    const elementsRef = useRef(new Set())
 
     useEffect(() => {
         observerRef.current = new IntersectionObserver(
@@ -106,12 +247,21 @@ const useScrollReveal = () => {
             { threshold: 0.15, rootMargin: '-50px' }
         )
 
-        return () => observerRef.current?.disconnect()
+        // Observe any elements that were registered before effect ran
+        elementsRef.current.forEach(el => observerRef.current.observe(el))
+
+        return () => {
+            observerRef.current?.disconnect()
+            observerRef.current = null
+        }
     }, [])
 
     const registerSection = (element) => {
-        if (element && observerRef.current) {
-            observerRef.current.observe(element)
+        if (element) {
+            elementsRef.current.add(element)
+            if (observerRef.current) {
+                observerRef.current.observe(element)
+            }
         }
     }
 
