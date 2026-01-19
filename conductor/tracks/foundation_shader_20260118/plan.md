@@ -9,9 +9,9 @@
 ## Phase 2: Design Tokens & Base Styles
 - [x] Task: Write Tests: Verify CSS custom properties are applied 1ef2ef3
 - [x] Task: Implement index.css with design tokens (8pt grid, colors, fonts) 1ef2ef3
-- [ ] Task: Write Tests: Verify `prefers-reduced-motion` utility classes
-- [ ] Task: Implement base typography and CSS reset
-- [ ] Task: Conductor - User Manual Verification 'Design Tokens & Base Styles' (Protocol in workflow.md)
+- [x] Task: Write Tests: Verify prefers-reduced-motion utility classes a58dff1
+- [x] Task: Implement base typography and CSS reset a58dff1
+- [~] Task: Conductor - User Manual Verification 'Design Tokens & Base Styles' (Protocol in workflow.md)
 
 ## Phase 3: Metaball Shader Implementation
 - [ ] Task: Write Tests: Verify `VoidBackground` component renders Canvas
