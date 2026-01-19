@@ -7,8 +7,8 @@
 - [x] Task: Conductor - User Manual Verification 'Environment Setup' (Protocol in workflow.md) 68b310c
 
 ## Phase 2: Design Tokens & Base Styles
-- [ ] Task: Write Tests: Verify CSS custom properties are applied
-- [ ] Task: Implement `index.css` with design tokens (8pt grid, colors, fonts)
+- [x] Task: Write Tests: Verify CSS custom properties are applied 1ef2ef3
+- [x] Task: Implement index.css with design tokens (8pt grid, colors, fonts) 1ef2ef3
 - [ ] Task: Write Tests: Verify `prefers-reduced-motion` utility classes
 - [ ] Task: Implement base typography and CSS reset
 - [ ] Task: Conductor - User Manual Verification 'Design Tokens & Base Styles' (Protocol in workflow.md)
