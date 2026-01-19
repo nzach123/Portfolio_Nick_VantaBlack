@@ -5,7 +5,6 @@ import { VoidMaterial } from './VoidMaterial'
 
 const Scene = () => {
   const meshRef = useRef()
-  const targetMouse = useRef(new THREE.Vector2(0, 0))
   const { viewport } = useThree()
 
   useFrame((state) => {
@@ -13,18 +12,14 @@ const Scene = () => {
       // Update time
       meshRef.current.material.uTime = state.clock.elapsedTime
       
-      // Lerp mouse position
-      meshRef.current.material.uMouse.lerp(targetMouse.current, 0.05)
+      // Lerp mouse position directly from state.pointer
+      // state.pointer is normalized (-1 to 1)
+      meshRef.current.material.uMouse.lerp(state.pointer, 0.05)
     }
   })
 
   return (
-    <mesh 
-      ref={meshRef} 
-      onPointerMove={(e) => {
-        targetMouse.current.set(e.pointer.x, e.pointer.y)
-      }}
-    >
+    <mesh ref={meshRef}>
       <planeGeometry args={[viewport.width, viewport.height]} />
       <voidMaterial />
     </mesh>
@@ -46,7 +41,11 @@ const VoidBackground = () => {
       data-testid="void-bg"
       aria-hidden="true"
     >
-      <Canvas camera={{ position: [0, 0, 2], fov: 75 }}>
+      <Canvas 
+        camera={{ position: [0, 0, 2], fov: 75 }}
+        eventSource={document.getElementById('root')}
+        eventPrefix="client"
+      >
         <Scene />
       </Canvas>
     </div>
