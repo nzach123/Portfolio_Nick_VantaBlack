@@ -6,12 +6,12 @@
 - [x] Task: Configure ESLint, Prettier, and Vitest for TDD d42529f
 - [x] Task: Conductor - User Manual Verification 'Environment Setup' (Protocol in workflow.md) 68b310c
 
-## Phase 2: Design Tokens & Base Styles
+## Phase 2: Design Tokens & Base Styles [checkpoint: 54c0013]
 - [x] Task: Write Tests: Verify CSS custom properties are applied 1ef2ef3
 - [x] Task: Implement index.css with design tokens (8pt grid, colors, fonts) 1ef2ef3
 - [x] Task: Write Tests: Verify prefers-reduced-motion utility classes a58dff1
 - [x] Task: Implement base typography and CSS reset a58dff1
-- [~] Task: Conductor - User Manual Verification 'Design Tokens & Base Styles' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Design Tokens & Base Styles' (Protocol in workflow.md) 54c0013
 
 ## Phase 3: Metaball Shader Implementation
 - [ ] Task: Write Tests: Verify `VoidBackground` component renders Canvas
