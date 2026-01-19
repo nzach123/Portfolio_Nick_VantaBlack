@@ -1,7 +1,7 @@
 import { useRef, useState, useCallback, useEffect } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { BLOB_COUNT } from './VoidMaterial'
+import { BLOB_COUNT, VoidMaterial } from './VoidMaterial'
 
 // Simple 2D Perlin-like noise for organic drift
 const noise2D = (x, y) => {
@@ -218,23 +218,23 @@ const VoidBackground = () => {
 
   // Detect weak GPU
   useEffect(() => {
-     try {
-       const canvas = document.createElement('canvas')
-       const gl = canvas.getContext('webgl')
-       if (gl) {
-         const debugInfo = gl.getExtension('WEBGL_debug_renderer_info')
-         if (debugInfo) {
-           const renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL).toLowerCase()
-           const weakGPUs = ['mali-4', 'adreno 3', 'powervr sgx', 'apple a7', 'apple a8']
-           if (weakGPUs.some(gpu => renderer.includes(gpu))) {
-             // Defer state update to avoid synchronous set warning
-             setTimeout(() => setIsLowPerf(true), 0)
-           }
-         }
-       }
-     } catch (e) {
-       // Ignore detection errors, default to high perf
-     }
+    try {
+      const canvas = document.createElement('canvas')
+      const gl = canvas.getContext('webgl')
+      if (gl) {
+        const debugInfo = gl.getExtension('WEBGL_debug_renderer_info')
+        if (debugInfo) {
+          const renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL).toLowerCase()
+          const weakGPUs = ['mali-4', 'adreno 3', 'powervr sgx', 'apple a7', 'apple a8']
+          if (weakGPUs.some(gpu => renderer.includes(gpu))) {
+            // Defer state update to avoid synchronous set warning
+            setTimeout(() => setIsLowPerf(true), 0)
+          }
+        }
+      }
+    } catch (e) {
+      // Ignore detection errors, default to high perf
+    }
   }, [])
 
   const handleContextLost = useCallback((event) => {
