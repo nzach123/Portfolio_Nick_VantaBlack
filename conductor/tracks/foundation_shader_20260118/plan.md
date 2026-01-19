@@ -4,7 +4,7 @@
 - [x] Task: Initialize Vite + React project structure ca20d2a
 - [x] Task: Install core dependencies (three, @react-three/fiber, @react-three/drei, vitest) 3d4083b
 - [x] Task: Configure ESLint, Prettier, and Vitest for TDD d42529f
-- [ ] Task: Conductor - User Manual Verification 'Environment Setup' (Protocol in workflow.md)
+- [~] Task: Conductor - User Manual Verification 'Environment Setup' (Protocol in workflow.md)
 
 ## Phase 2: Design Tokens & Base Styles
 - [ ] Task: Write Tests: Verify CSS custom properties are applied
